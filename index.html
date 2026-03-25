@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kamolon Osh – Restoran Tizimi</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --line:#e2e8f0;
+      --primary:#b45309;
+      --primary-dark:#92400e;
+      --green:#16a34a;
+      --red:#dc2626;
+      --yellow:#f59e0b;
+      --blue:#2563eb;
+      --purple:#7c3aed;
+      --dark:#111827;
+      --gold:#facc15;
+      --cream:#fff7ed;
+    }
+
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:linear-gradient(180deg,#fffaf5 0%, #f4f7fb 100%);
+      color:var(--text);
+    }
+
+    .hidden{ display:none !important; }
+
+    .app-header{
+      background:linear-gradient(135deg,#3f1d0d,#92400e,#b45309);
+      color:#fff;
+      padding:18px 14px;
+      text-align:center;
+      position:sticky;
+      top:0;
+      z-index:50;
+      box-shadow:0 8px 24px rgba(0,0,0,.18);
+    }
+    .app-title{
+      font-size:24px;
+      font-weight:800;
+      letter-spacing:.3px;
+    }
+    .app-sub{
+      margin-top:4px;
+      font-size:12px;
+      opacity:.9;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:0 auto;
+      padding:14px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:20px;
+      padding:16px;
+      box-shadow:0 10px 28px rgba(15,23,42,.08);
+      border:1px solid #edf2f7;
+      margin-bottom:16px;
+    }
+
+    h1,h2,h3,h4,p{ margin-top:0; }
+    h2{ font-size:21px; margin-bottom:10px; }
+    h3{ font-size:17px; margin-bottom:10px; }
+
+    .muted{ color:var(--muted); font-size:13px; line-height:1.5; }
+    .small{ color:var(--muted); font-size:12px; line-height:1.45; }
+
+    input, select, textarea{
+      width:100%;
+      padding:13px 12px;
+      border:1px solid #dbe5ef;
+      border-radius:13px;
+      font-size:15px;
+      background:#fff;
+      margin-bottom:10px;
+      outline:none;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color:#f59e0b;
+      box-shadow:0 0 0 3px rgba(245,158,11,.12);
+    }
+    textarea{
+      resize:vertical;
+      min-height:90px;
+    }
+
+    .btn{
+      border:none;
+      padding:12px 14px;
+      border-radius:13px;
+      cursor:pointer;
+      font-size:14px;
+      font-weight:700;
+      margin:4px 6px 4px 0;
+    }
+    .btn-primary{ background:var(--primary); color:#fff; }
+    .btn-dark{ background:var(--dark); color:#fff; }
+    .btn-green{ background:var(--green); color:#fff; }
+    .btn-red{ background:var(--red); color:#fff; }
+    .btn-yellow{ background:var(--yellow); color:#fff; }
+    .btn-blue{ background:var(--blue); color:#fff; }
+    .btn-purple{ background:var(--purple); color:#fff; }
+    .btn-light{ background:#eef2ff; color:#3730a3; }
+
+    .top-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:10px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:16px;
+    }
+    .col-12{ grid-column:span 12; }
+    .col-8{ grid-column:span 8; }
+    .col-6{ grid-column:span 6; }
+    .col-4{ grid-column:span 4; }
+    .col-3{ grid-column:span 3; }
+
+    .row2{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;
+    }
+    .row3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+    }
+    .stat{
+      background:linear-gradient(180deg,#fff,#fff8ef);
+      border:1px solid #f5e7d2;
+      border-radius:18px;
+      padding:15px;
+    }
+    .stat .n{
+      font-size:28px;
+      font-weight:800;
+      margin-top:6px;
+      color:var(--primary-dark);
+    }
+
+    .list{
+      display:grid;
+      gap:12px;
+    }
+    .item{
+      background:#fcfdff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+    }
+
+    .topline{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+    }
+    .b-blue{ background:#dbeafe; color:#1d4ed8; }
+    .b-green{ background:#dcfce7; color:#166534; }
+    .b-red{ background:#fee2e2; color:#991b1b; }
+    .b-yellow{ background:#fef3c7; color:#92400e; }
+    .b-purple{ background:#ede9fe; color:#6d28d9; }
+    .b-brown{ background:#ffedd5; color:#9a3412; }
+
+    .tabs{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:14px;
+    }
+    .tab-btn{
+      border:none;
+      padding:11px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      background:#f1f5f9;
+      font-weight:700;
+      font-size:13px;
+    }
+    .tab-btn.active{
+      background:var(--primary);
+      color:#fff;
+    }
+
+    .table-grid{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:12px;
+    }
+    .table-box{
+      border-radius:16px;
+      padding:14px;
+      text-align:center;
+      font-weight:800;
+      border:1px solid #e5e7eb;
+      cursor:pointer;
+      user-select:none;
+    }
+    .free{
+      background:#ecfdf5;
+      color:#166534;
+    }
+    .busy{
+      background:#fee2e2;
+      color:#991b1b;
+    }
+    .reserved{
+      background:#fef3c7;
+      color:#92400e;
+    }
+
+    .menu-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+    }
+    .menu-card{
+      border:1px solid #ede3d7;
+      border-radius:18px;
+      overflow:hidden;
+      background:#fff;
+      box-shadow:0 6px 18px rgba(0,0,0,.05);
+    }
+    .menu-photo{
+      height:150px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:44px;
+      background:linear-gradient(135deg,#fef3c7,#fed7aa,#fde68a);
+    }
+    .menu-body{
+      padding:14px;
+    }
+    .price{
+      font-size:20px;
+      font-weight:800;
+      color:var(--primary-dark);
+    }
+
+    .notice{
+      padding:12px;
+      border-radius:14px;
+      background:var(--cream);
+      border:1px solid #fed7aa;
+      color:#9a3412;
+      font-size:14px;
+      line-height:1.55;
+      margin-bottom:14px;
+    }
+
+    .login-wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      background:
+        radial-gradient(circle at top right, rgba(245,158,11,.18), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(180,83,9,.12), transparent 24%),
+        linear-gradient(180deg,#fff8ef,#f4f7fb);
+    }
+
+    .login-card{
+      width:100%;
+      max-width:460px;
+      background:#fff;
+      border-radius:26px;
+      padding:24px;
+      box-shadow:0 18px 40px rgba(0,0,0,.12);
+      border:1px solid #f3e6d6;
+    }
+    .brand{
+      text-align:center;
+      margin-bottom:18px;
+    }
+    .brand-logo{
+      width:76px;
+      height:76px;
+      margin:0 auto 10px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#7c2d12,#b45309,#f59e0b);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:34px;
+      color:#fff;
+      box-shadow:0 10px 30px rgba(180,83,9,.3);
+    }
+    .brand h1{
+      margin-bottom:8px;
+      font-size:28px;
+      color:#7c2d12;
+    }
+    .pin-input{
+      text-align:center;
+      letter-spacing:10px;
+      font-size:28px;
+      font-weight:800;
+    }
+    .code-list{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;
+      margin-top:10px;
+    }
+    .code-box{
+      background:#fffaf3;
+      border:1px solid #f7d7a8;
+      padding:10px;
+      border-radius:14px;
+      font-size:13px;
+      color:#92400e;
+    }
+
+    .section-title{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+
+    .inline-total{
+      font-size:17px;
+      font-weight:800;
+      color:#7c2d12;
+    }
+
+    .footer-space{ height:40px; }
+
+    @media (max-width: 1000px){
+      .col-8,.col-6,.col-4,.col-3{ grid-column:span 12; }
+      .stats{ grid-template-columns:repeat(2,1fr); }
+      .menu-grid{ grid-template-columns:repeat(2,1fr); }
+      .table-grid{ grid-template-columns:repeat(3,1fr); }
+      .row2,.row3{ grid-template-columns:1fr; }
+    }
+
+    @media (max-width: 600px){
+      .menu-grid{ grid-template-columns:1fr; }
+      .table-grid{ grid-template-columns:repeat(2,1fr); }
+      .stats{ grid-template-columns:1fr; }
+      .app-title{ font-size:20px; }
+      .login-card{ padding:18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <section id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <div class="brand">
+        <div class="brand-logo">🍛</div>
+        <h1>Kamolon Osh</h1>
+        <div class="muted">Restoran boshqaruv tizimi</div>
+      </div>
+
+      <div class="notice">
+        Birinchi kirishda <b>kirish kodi</b> yoziladi. Kodga qarab qaysi panel ochilishi avtomatik aniqlanadi.
+      </div>
+
+      <input id="accessCode" class="pin-input" type="password" maxlength="4" placeholder="••••" />
+      <button class="btn btn-primary" style="width:100%; margin-top:4px;" onclick="loginWithCode()">Kirish</button>
+
+      <div id="loginMsg" class="small" style="margin-top:10px; text-align:center;">
+        Kodni kiriting
+      </div>
+
+      <div class="code-list">
+        <div class="code-box"><b>1111</b> – Admin</div>
+        <div class="code-box"><b>2222</b> – Ofitsiant</div>
+        <div class="code-box"><b>3333</b> – Oshxona</div>
+        <div class="code-box"><b>4444</b> – Dastafchi</div>
+        <div class="code-box"><b>5555</b> – Mijoz</div>
+        <div class="code-box"><b>6666</b> – Smena</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section id="appScreen" class="hidden">
+    <div class="app-header">
+      <div class="app-title">Kamolon Osh</div>
+      <div class="app-sub">Bron • Menyu • Buyurtma • Oshxona • Dastafchi • Smena</div>
+    </div>
+
+    <div class="container">
+      <div class="card">
+        <div class="section-title">
+          <div>
+            <h2 id="currentPanelName">Panel</h2>
+            <div class="muted" id="roleInfo">Rol: -</div>
+          </div>
+          <div class="top-actions">
+            <button class="btn btn-light" onclick="openRole('admin')">Admin</button>
+            <button class="btn btn-light" onclick="openRole('waiter')">Ofitsiant</button>
+            <button class="btn btn-light" onclick="openRole('kitchen')">Oshxona</button>
+            <button class="btn btn-light" onclick="openRole('courier')">Dastafchi</button>
+            <button class="btn btn-light" onclick="openRole('customer')">Mijoz</button>
+            <button class="btn btn-light" onclick="openRole('schedule')">Smena</button>
+            <button class="btn btn-dark" onclick="logout()">Chiqish</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN -->
+      <section id="role_admin" class="role-page hidden">
+        <div class="notice">
+          Admin bu yerda menyu, stol, xodim, bron, buyurtma va kirish kodlarini boshqaradi.
+        </div>
+
+        <div class="card">
+          <h2>Umumiy statistika</h2>
+          <div class="stats">
+            <div class="stat">
+              <div class="small">Bugungi bronlar</div>
+              <div class="n" id="statReservations">0</div>
+            </div>
+            <div class="stat">
+              <div class="small">Faol buyurtmalar</div>
+              <div class="n" id="statActiveOrders">0</div>
+            </div>
+            <div class="stat">
+              <div class="small">Tayyor taomlar</div>
+              <div class="n" id="statReadyOrders">0</div>
+            </div>
+            <div class="stat">
+              <div class="small">Xodimlar soni</div>
+              <div class="n" id="statStaffCount">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="col-6">
+            <div class="card">
+              <h3>Kamolon Osh menyusiga taom qo‘shish</h3>
+              <input id="menuName" placeholder="Taom nomi" />
+              <div class="row2">
+                <input id="menuCategory" placeholder="Kategoriya" />
+                <input id="menuPrice" type="number" placeholder="Narx" />
+              </div>
+              <input id="menuEmoji" placeholder="Emoji (🍛 🍢 🥗 🥤)" />
+              <textarea id="menuDesc" placeholder="Taom tavsifi"></textarea>
+              <button class="btn btn-primary" onclick="addMenuItem()">Taom qo‘shish</button>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="card">
+              <h3>Xodim qo‘shish</h3>
+              <input id="staffName" placeholder="Xodim ismi" />
+              <div class="row2">
+                <input id="staffRole" placeholder="Lavozimi" />
+                <input id="staffPhone" placeholder="Telefon raqami" />
+              </div>
+              <button class="btn btn-green" onclick="addStaff()">Xodim qo‘shish</button>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="card">
+              <div class="section-title">
+                <h3>Stollar holati</h3>
+                <div class="small">Stol ustiga bossangiz holati almashadi</div>
+              </div>
+              <div id="adminTables" class="table-grid"></div>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="card">
+              <h3>Menyu ro‘yxati</h3>
+              <div id="adminMenuList" class="list"></div>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="card">
+              <h3>Xodimlar ro‘yxati</h3>
+              <div id="adminStaffList" class="list"></div>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="card">
+              <h3>Bronlar</h3>
+              <div id="adminReservationList" class="list"></div>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="card">
+              <h3>Barcha buyurtmalar</h3>
+              <div id="adminOrdersList" class="list"></div>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="card">
+              <h3>Kirish kodlari</h3>
+              <div class="row3">
+                <input id="codeAdmin" placeholder="Admin kodi" />
+                <input id="codeWaiter" placeholder="Ofitsiant kodi" />
+                <input id="codeKitchen" placeholder="Oshxona kodi" />
+                <input id="codeCourier" placeholder="Dastafchi kodi" />
+                <input id="codeCustomer" placeholder="Mijoz kodi" />
+                <input id="codeSchedule" placeholder="Smena kodi" />
+              </div>
+              <button class="btn btn-purple" onclick="saveCodes()">Kodlarni saqlash</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WAITER -->
+      <section id="role_waiter" class="role-page hidden">
+        <div class="grid">
+          <div class="col-6">
+            <div class="card">
+              <h2>Ofitsiant paneli</h2>
+              <input id="waiterName" placeholder="Ofitsiant ismi" />
+              <div class="small" style="margin-bottom:8px;">Bo‘sh stolni tanlang</div>
+              <div id="waiterTables" class="table-grid"></div>
+              <br>
+              <input id="selectedTable" placeholder="Tanlangan stol" readonly />
+              <select id="orderType">
+                <option value="Hall">Zal ichida</option>
+                <option value="Delivery">Yetkazib berish</option>
+              </select>
+
+              <div class="row2">
+                <input id="customerName" placeholder="Mijoz ismi" />
+                <input id="customerPhone" placeholder="Telefon raqami" />
+              </div>
+
+              <textarea id="customerAddress" placeholder="Delivery bo‘lsa manzil"></textarea>
+
+              <h3>Taomlar tanlang</h3>
+              <div id="waiterMenuList" class="list"></div>
+
+              <div class="inline-total" id="orderTotalBox">Jami: 0 so‘m</div>
+              <button class="btn btn-primary" onclick="createOrder()">Buyurtma yaratish</button>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="card">
+              <h2>Faol buyurtmalar</h2>
+              <div id="waiterOrdersList" class="list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KITCHEN -->
+      <section id="role_kitchen" class="role-page hidden">
+        <div class="card">
+          <h2>Oshxona paneli</h2>
+          <div class="small">Yangi buyurtmalarni tayyorlash va holatini o‘zgartirish</div>
+        </div>
+        <div id="kitchenOrdersList" class="list"></div>
+      </section>
+
+      <!-- COURIER -->
+      <section id="role_courier" class="role-page hidden">
+        <div class="grid">
+          <div class="col-6">
+            <div class="card">
+              <h2>Dastafchi paneli</h2>
+              <input id="courierName" placeholder="Dastafchi ismi" />
+              <div class="row2">
+                <input id="courierPhone" placeholder="Telefon raqami" />
+                <input id="courierLocation" placeholder="Hozirgi joylashuv" />
+              </div>
+              <button class="btn btn-green" onclick="saveCourierProfile()">Profilni saqlash</button>
+              <button class="btn btn-blue" onclick="detectLocation()">GPS joyni olish</button>
+              <div id="courierInfo" class="small" style="margin-top:8px;"></div>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="card">
+              <h2>Yetkazib berish buyurtmalari</h2>
+              <div id="courierOrdersList" class="list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CUSTOMER -->
+      <section id="role_customer" class="role-page hidden">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="showCustomerTab('menuTab', this)">Menyu</button>
+          <button class="tab-btn" onclick="showCustomerTab('reservationTab', this)">Bron</button>
+          <button class="tab-btn" onclick="showCustomerTab('scheduleTab', this)">Smena ko‘rish</button>
+        </div>
+
+        <div id="menuTab" class="customer-tab">
+          <div class="card">
+            <h2>Kamolon Osh menyusi</h2>
+            <div class="small">QR menyu sifatida ishlatish mumkin</div>
+          </div>
+          <div id="customerMenuGrid" class="menu-grid"></div>
+        </div>
+
+        <div id="reservationTab" class="customer-tab hidden">
+          <div class="grid">
+            <div class="col-6">
+              <div class="card">
+                <h2>Bron qilish</h2>
+                <input id="resName" placeholder="Ismingiz" />
+                <div class="row2">
+                  <input id="resPhone" placeholder="Telefon raqam" />
+                  <input id="resPeople" type="number" placeholder="Odam soni" />
+                </div>
+                <div class="row2">
+                  <input id="resDate" type="date" />
+                  <input id="resTime" type="time" />
+                </div>
+                <textarea id="resNote" placeholder="Izoh"></textarea>
+                <button class="btn btn-primary" onclick="addReservation()">Bron qilish</button>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="card">
+                <h2>Bronlar ro‘yxati</h2>
+                <div id="customerReservationsList" class="list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="scheduleTab" class="customer-tab hidden">
+          <div class="card">
+            <h2>Xodimlar smenasi</h2>
+            <div class="small">Hamma ko‘ra oladigan jadval</div>
+          </div>
+          <div id="publicScheduleList" class="list"></div>
+        </div>
+      </section>
+
+      <!-- SCHEDULE -->
+      <section id="role_schedule" class="role-page hidden">
+        <div class="grid">
+          <div class="col-6">
+            <div class="card">
+              <h2>Xodimlar smenasi qo‘shish</h2>
+              <input id="scheduleStaff" placeholder="Xodim ismi" />
+              <div class="row2">
+                <input id="scheduleRole" placeholder="Lavozimi" />
+                <input id="scheduleDate" type="date" />
+              </div>
+              <div class="row3">
+                <input id="scheduleStart" type="time" />
+                <input id="scheduleEnd" type="time" />
+                <select id="scheduleStatus">
+                  <option value="Ishda">Ishda</option>
+                  <option value="Dam">Dam</option>
+                  <option value="Almashdi">Almashdi</option>
+                </select>
+              </div>
+              <textarea id="scheduleNote" placeholder="Izoh"></textarea>
+              <button class="btn btn-primary" onclick="addSchedule()">Smena qo‘shish</button>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="card">
+              <h2>Smena ro‘yxati</h2>
+              <div id="scheduleList" class="list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-space"></div>
+    </div>
+  </section>
+
+  <script>
+    const KEYS = {
+      menu: "kamolon_menu",
+      staff: "kamolon_staff",
+      orders: "kamolon_orders",
+      reservations: "kamolon_reservations",
+      schedules: "kamolon_schedules",
+      tables: "kamolon_tables",
+      courier: "kamolon_courier_profile",
+      codes: "kamolon_access_codes",
+      session: "kamolon_current_role"
+    };
+
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function getData(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function setData(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function val(id) {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : "";
+    }
+
+    function clearFields(ids) {
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+    }
+
+    function formatMoney(n) {
+      return Number(n || 0).toLocaleString("uz-UZ") + " so‘m";
+    }
+
+    function initData() {
+      if (!localStorage.getItem(KEYS.codes)) {
+        setData(KEYS.codes, {
+          admin: "1111",
+          waiter: "2222",
+          kitchen: "3333",
+          courier: "4444",
+          customer: "5555",
+          schedule: "6666"
+        });
+      }
+
+      if (!localStorage.getItem(KEYS.menu)) {
+        setData(KEYS.menu, [
+          { id: uid(), name: "Kamolon Osh", category: "Milliy taom", price: 35000, emoji: "🍛", desc: "Kamolon Oshning mashhur to‘y oshi" },
+          { id: uid(), name: "To‘yxona Oshi", category: "Milliy taom", price: 40000, emoji: "🍚", desc: "Ko‘p go‘shtli va mazali osh" },
+          { id: uid(), name: "Choyxona Osh", category: "Milliy taom", price: 30000, emoji: "🥘", desc: "Yengil va mazali osh" },
+          { id: uid(), name: "Qazi qo‘shilgan osh", category: "Milliy taom", price: 48000, emoji: "🍲", desc: "Qazili maxsus osh" },
+          { id: uid(), name: "Mol go‘shtli shashlik", category: "Kabob", price: 18000, emoji: "🍢", desc: "Ko‘mirda pishgan yumshoq shashlik" },
+          { id: uid(), name: "Tovuq shashlik", category: "Kabob", price: 16000, emoji: "🍗", desc: "Mazali tovuq kabob" },
+          { id: uid(), name: "Jigar kabob", category: "Kabob", price: 17000, emoji: "🥩", desc: "Yangi jigar kabob" },
+          { id: uid(), name: "Mastava", category: "Sho‘rva", price: 22000, emoji: "🥣", desc: "Issiq mastava sho‘rva" },
+          { id: uid(), name: "Sho‘rva", category: "Sho‘rva", price: 24000, emoji: "🍜", desc: "Go‘shtli sho‘rva" },
+          { id: uid(), name: "Somsa", category: "Pishiriq", price: 9000, emoji: "🥟", desc: "Tandir somsasi" },
+          { id: uid(), name: "Non", category: "Qo‘shimcha", price: 4000, emoji: "🫓", desc: "Yangi yopilgan non" },
+          { id: uid(), name: "Achchiq-chuchuk", category: "Salat", price: 14000, emoji: "🥗", desc: "Yangi pomidor-bodring salati" },
+          { id: uid(), name: "Suzma", category: "Salat", price: 12000, emoji: "🍶", desc: "Sovuq va mazali suzma" },
+          { id: uid(), name: "Ko‘k choy", category: "Ichimlik", price: 6000, emoji: "🍵", desc: "Issiq ko‘k choy" },
+          { id: uid(), name: "Qora choy", category: "Ichimlik", price: 6000, emoji: "☕", desc: "Issiq qora choy" },
+          { id: uid(), name: "Coca-Cola", category: "Ichimlik", price: 12000, emoji: "🥤", desc: "Sovuq ichimlik" },
+          { id: uid(), name: "Fanta", category: "Ichimlik", price: 12000, emoji: "🧃", desc: "Apelsinli ichimlik" },
+          { id: uid(), name: "Qatiq", category: "Ichimlik", price: 10000, emoji: "🥛", desc: "Sovuq qatiq" }
+        ]);
+      }
+
+      if (!localStorage.getItem(KEYS.staff)) {
+        setData(KEYS.staff, [
+          { id: uid(), name: "Aziz", role: "Admin", phone: "998901111111" },
+          { id: uid(), name: "Ali", role: "Ofitsiant", phone: "998901112233" },
+          { id: uid(), name: "Vali", role: "Oshpaz", phone: "998901223344" },
+          { id: uid(), name: "Sardor", role: "Dastafchi", phone: "998901334455" }
+        ]);
+      }
+
+      if (!localStorage.getItem(KEYS.orders)) setData(KEYS.orders, []);
+      if (!localStorage.getItem(KEYS.reservations)) setData(KEYS.reservations, []);
+      if (!localStorage.getItem(KEYS.schedules)) setData(KEYS.schedules, []);
+      if (!localStorage.getItem(KEYS.courier)) {
+        setData(KEYS.courier, { name: "", phone: "", location: "" });
+      }
+
+      if (!localStorage.getItem(KEYS.tables)) {
+        const tables = [];
+        for (let i = 1; i <= 12; i++) {
+          tables.push({ id: i, status: "free" });
+        }
+        setData(KEYS.tables, tables);
+      }
+    }
+
+    function loginWithCode() {
+      const code = val("accessCode");
+      const msg = document.getElementById("loginMsg");
+      const codes = getData(KEYS.codes, {});
+      let role = null;
+
+      if (code === codes.admin) role = "admin";
+      else if (code === codes.waiter) role = "waiter";
+      else if (code === codes.kitchen) role = "kitchen";
+      else if (code === codes.courier) role = "courier";
+      else if (code === codes.customer) role = "customer";
+      else if (code === codes.schedule) role = "schedule";
+
+      if (!role) {
+        msg.textContent = "Kod noto‘g‘ri";
+        msg.style.color = "#dc2626";
+        return;
+      }
+
+      localStorage.setItem(KEYS.session, role);
+      document.getElementById("accessCode").value = "";
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("appScreen").classList.remove("hidden");
+      openRole(role);
+    }
+
+    function logout() {
+      localStorage.removeItem(KEYS.session);
+      document.getElementById("appScreen").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+      document.getElementById("loginMsg").textContent = "Kodni kiriting";
+      document.getElementById("loginMsg").style.color = "";
+    }
+
+    function openRole(role) {
+      document.querySelectorAll(".role-page").forEach(x => x.classList.add("hidden"));
+      const section = document.getElementById("role_" + role);
+      if (section) section.classList.remove("hidden");
+
+      const names = {
+        admin: "Admin panel",
+        waiter: "Ofitsiant panel",
+        kitchen: "Oshxona paneli",
+        courier: "Dastafchi paneli",
+        customer: "Mijoz paneli",
+        schedule: "Smena paneli"
+      };
+
+      document.getElementById("currentPanelName").textContent = names[role] || "Panel";
+      document.getElementById("roleInfo").textContent = "Rol: " + (names[role] || "-");
+      renderAll();
+    }
+
+    function showCustomerTab(tabId, btn) {
+      document.querySelectorAll(".customer-tab").forEach(x => x.classList.add("hidden"));
+      document.getElementById(tabId).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function saveCodes() {
+      const newCodes = {
+        admin: val("codeAdmin") || "1111",
+        waiter: val("codeWaiter") || "2222",
+        kitchen: val("codeKitchen") || "3333",
+        courier: val("codeCourier") || "4444",
+        customer: val("codeCustomer") || "5555",
+        schedule: val("codeSchedule") || "6666"
+      };
+
+      setData(KEYS.codes, newCodes);
+      alert("Kirish kodlari saqlandi");
+      renderCodes();
+    }
+
+    function renderCodes() {
+      const c = getData(KEYS.codes, {});
+      setInputValue("codeAdmin", c.admin || "");
+      setInputValue("codeWaiter", c.waiter || "");
+      setInputValue("codeKitchen", c.kitchen || "");
+      setInputValue("codeCourier", c.courier || "");
+      setInputValue("codeCustomer", c.customer || "");
+      setInputValue("codeSchedule", c.schedule || "");
+    }
+
+    function setInputValue(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.value = value;
+    }
+
+    function addMenuItem() {
+      const item = {
+        id: uid(),
+        name: val("menuName"),
+        category: val("menuCategory"),
+        price: Number(val("menuPrice")),
+        emoji: val("menuEmoji") || "🍽️",
+        desc: val("menuDesc")
+      };
+
+      if (!item.name || !item.category || !item.price) {
+        alert("Taom ma’lumotini to‘liq kiriting");
+        return;
+      }
+
+      const arr = getData(KEYS.menu, []);
+      arr.unshift(item);
+      setData(KEYS.menu, arr);
+      clearFields(["menuName","menuCategory","menuPrice","menuEmoji","menuDesc"]);
+      renderAll();
+    }
+
+    function deleteMenu(id) {
+      let arr = getData(KEYS.menu, []);
+      arr = arr.filter(x => x.id !== id);
+      setData(KEYS.menu, arr);
+      renderAll();
+    }
+
+    function addStaff() {
+      const item = {
+        id: uid(),
+        name: val("staffName"),
+        role: val("staffRole"),
+        phone: val("staffPhone")
+      };
+
+      if (!item.name || !item.role || !item.phone) {
+        alert("Xodim ma’lumotini to‘liq kiriting");
+        return;
+      }
+
+      const arr = getData(KEYS.staff, []);
+      arr.unshift(item);
+      setData(KEYS.staff, arr);
+      clearFields(["staffName","staffRole","staffPhone"]);
+      renderAll();
+    }
+
+    function deleteStaff(id) {
+      let arr = getData(KEYS.staff, []);
+      arr = arr.filter(x => x.id !== id);
+      setData(KEYS.staff, arr);
+      renderAll();
+    }
+
+    function toggleTableAdmin(id) {
+      const arr = getData(KEYS.tables, []);
+      const item = arr.find(x => x.id === id);
+      if (!item) return;
+
+      if (item.status === "free") item.status = "busy";
+      else if (item.status === "busy") item.status = "reserved";
+      else item.status = "free";
+
+      setData(KEYS.tables, arr);
+      renderTables();
+    }
+
+    function selectTable(id) {
+      const arr = getData(KEYS.tables, []);
+      const item = arr.find(x => x.id === id);
+      if (!item) return;
+      if (item.status !== "free") {
+        alert("Bu stol hozir bo‘sh emas");
+        return;
+      }
+      setInputValue("selectedTable", "Stol " + id);
+    }
+
+    function createOrder() {
+      const waiterName = val("waiterName");
+      const selectedTable = val("selectedTable");
+      const orderType = val("orderType");
+      const customerName = val("customerName");
+      const customerPhone = val("customerPhone");
+      const customerAddress = val("customerAddress");
+
+      if (!waiterName) {
+        alert("Ofitsiant ismini kiriting");
+        return;
+      }
+
+      if (!selectedTable) {
+        alert("Stol tanlang");
+        return;
+      }
+
+      const menu = getData(KEYS.menu, []);
+      const items = [];
+      let total = 0;
+
+      menu.forEach(m => {
+        const qtyEl = document.getElementById("qty_" + m.id);
+        const qty = Number(qtyEl ? qtyEl.value : 0);
+        if (qty > 0) {
+          const sum = qty * Number(m.price);
+          items.push({
+            menuId: m.id,
+            name: m.name,
+            qty,
+            price: Number(m.price),
+            sum
+          });
+          total += sum;
+        }
+      });
+
+      if (items.length === 0) {
+        alert("Kamida bitta taom tanlang");
+        return;
+      }
+
+      const order = {
+        id: uid(),
+        waiterName,
+        table: selectedTable,
+        type: orderType,
+        customerName,
+        customerPhone,
+        customerAddress,
+        items,
+        total,
+        status: "Yangi",
+        courierStatus: orderType === "Delivery" ? "Kutilmoqda" : "",
+        createdAt: new Date().toLocaleString("uz-UZ")
+      };
+
+      const orders = getData(KEYS.orders, []);
+      orders.unshift(order);
+      setData(KEYS.orders, orders);
+
+      const tableId = Number(selectedTable.replace("Stol ", ""));
+      const tables = getData(KEYS.tables, []);
+      const table = tables.find(t => t.id === tableId);
+      if (table) table.status = "busy";
+      setData(KEYS.tables, tables);
+
+      document.querySelectorAll("[id^='qty_']").forEach(el => el.value = 0);
+      clearFields(["selectedTable","customerName","customerPhone","customerAddress"]);
+      updateOrderTotal();
+      renderAll();
+      alert("Buyurtma yaratildi");
+    }
+
+    function setOrderStatus(id, status) {
+      const orders = getData(KEYS.orders, []);
+      const order = orders.find(x => x.id === id);
+      if (!order) return;
+
+      order.status = status;
+
+      if (status === "Yakunlandi") {
+        const tableId = Number(String(order.table).replace("Stol ", ""));
+        const tables = getData(KEYS.tables, []);
+        const table = tables.find(t => t.id === tableId);
+        if (table) table.status = "free";
+        setData(KEYS.tables, tables);
+      }
+
+      setData(KEYS.orders, orders);
+      renderAll();
+    }
+
+    function setCourierStatus(id, status) {
+      const orders = getData(KEYS.orders, []);
+      const order = orders.find(x => x.id === id);
+      if (!order) return;
+
+      order.courierStatus = status;
+      if (status === "Yetkazildi") {
+        order.status = "Yakunlandi";
+      }
+
+      setData(KEYS.orders, orders);
+      renderAll();
+    }
+
+    function addReservation() {
+      const item = {
+        id: uid(),
+        name: val("resName"),
+        phone: val("resPhone"),
+        people: val("resPeople"),
+        date: val("resDate"),
+        time: val("resTime"),
+        note: val("resNote"),
+        status: "Kutilmoqda",
+        createdAt: new Date().toLocaleString("uz-UZ")
+      };
+
+      if (!item.name || !item.phone || !item.people || !item.date || !item.time) {
+        alert("Bron ma’lumotini to‘liq kiriting");
+        return;
+      }
+
+      const arr = getData(KEYS.reservations, []);
+      arr.unshift(item);
+      setData(KEYS.reservations, arr);
+      clearFields(["resName","resPhone","resPeople","resDate","resTime","resNote"]);
+      renderAll();
+      alert("Bron qabul qilindi");
+    }
+
+    function confirmReservation(id) {
+      const arr = getData(KEYS.reservations, []);
+      const item = arr.find(x => x.id === id);
+      if (item) item.status = "Tasdiqlandi";
+      setData(KEYS.reservations, arr);
+      renderAll();
+    }
+
+    function deleteReservation(id) {
+      let arr = getData(KEYS.reservations, []);
+      arr = arr.filter(x => x.id !== id);
+      setData(KEYS.reservations, arr);
+      renderAll();
+    }
+
+    function addSchedule() {
+      const item = {
+        id: uid(),
+        staff: val("scheduleStaff"),
+        role: val("scheduleRole"),
+        date: val("scheduleDate"),
+        start: val("scheduleStart"),
+        end: val("scheduleEnd"),
+        status: val("scheduleStatus"),
+        note: val("scheduleNote")
+      };
+
+      if (!item.staff || !item.role || !item.date) {
+        alert("Smena ma’lumotini to‘liq kiriting");
+        return;
+      }
+
+      const arr = getData(KEYS.schedules, []);
+      arr.unshift(item);
+      setData(KEYS.schedules, arr);
+      clearFields(["scheduleStaff","scheduleRole","scheduleDate","scheduleStart","scheduleEnd","scheduleNote"]);
+      renderAll();
+    }
+
+    function deleteSchedule(id) {
+      let arr = getData(KEYS.schedules, []);
+      arr = arr.filter(x => x.id !== id);
+      setData(KEYS.schedules, arr);
+      renderAll();
+    }
+
+    function saveCourierProfile() {
+      const obj = {
+        name: val("courierName"),
+        phone: val("courierPhone"),
+        location: val("courierLocation")
+      };
+      setData(KEYS.courier, obj);
+      renderCourierProfile();
+      alert("Dastafchi profili saqlandi");
+    }
+
+    function detectLocation() {
+      if (!navigator.geolocation) {
+        alert("Telefon geolocation qo‘llamaydi");
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const txt = pos.coords.latitude.toFixed(5) + ", " + pos.coords.longitude.toFixed(5);
+          setInputValue("courierLocation", txt);
+          saveCourierProfile();
+        },
+        () => alert("Joylashuv olinmadi")
+      );
+    }
+
+    function badgeByOrderStatus(status) {
+      if (status === "Yangi") return "b-blue";
+      if (status === "Tayyorlanmoqda") return "b-yellow";
+      if (status === "Tayyor") return "b-green";
+      if (status === "Yakunlandi") return "b-purple";
+      return "b-blue";
+    }
+
+    function badgeByScheduleStatus(status) {
+      if (status === "Ishda") return "b-green";
+      if (status === "Dam") return "b-red";
+      return "b-yellow";
+    }
+
+    function renderStats() {
+      const reservations = getData(KEYS.reservations, []);
+      const orders = getData(KEYS.orders, []);
+      const staff = getData(KEYS.staff, []);
+
+      document.getElementById("statReservations").textContent = reservations.length;
+      document.getElementById("statActiveOrders").textContent = orders.filter(x => x.status !== "Yakunlandi").length;
+      document.getElementById("statReadyOrders").textContent = orders.filter(x => x.status === "Tayyor").length;
+      document.getElementById("statStaffCount").textContent = staff.length;
+    }
+
+    function renderTables() {
+      const tables = getData(KEYS.tables, []);
+
+      const adminEl = document.getElementById("adminTables");
+      const waiterEl = document.getElementById("waiterTables");
+
+      adminEl.innerHTML = tables.map(t => `
+        <div class="table-box ${t.status}" onclick="toggleTableAdmin(${t.id})">
+          Stol ${t.id}<br>
+          <span class="small">${t.status === "free" ? "Bo‘sh" : t.status === "busy" ? "Band" : "Bron qilingan"}</span>
+        </div>
+      `).join("");
+
+      waiterEl.innerHTML = tables.map(t => `
+        <div class="table-box ${t.status}" onclick="selectTable(${t.id})">
+          Stol ${t.id}<br>
+          <span class="small">${t.status === "free" ? "Bo‘sh" : t.status === "busy" ? "Band" : "Bron qilingan"}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderMenu() {
+      const menu = getData(KEYS.menu, []);
+
+      document.getElementById("adminMenuList").innerHTML = menu.map(item => `
+        <div class="item">
+          <div class="topline">
+            <div>
+              <b>${item.emoji} ${item.name}</b>
+              <div class="small">${item.category}</div>
+            </div>
+            <span class="badge b-brown">${formatMoney(item.price)}</span>
+          </div>
+          <div class="small" style="margin-top:8px;">${item.desc || ""}</div>
+          <button class="btn btn-red" onclick="deleteMenu('${item.id}')">O‘chirish</button>
+        </div>
+      `).join("") || `<div class="item">Menyu bo‘sh</div>`;
+
+      document.getElementById("waiterMenuList").innerHTML = menu.map(item => `
+        <div class="item">
+          <div class="topline">
+            <div>
+              <b>${item.emoji} ${item.name}</b>
+              <div class="small">${item.category} • ${item.desc || ""}</div>
+            </div>
+            <span class="badge b-green">${formatMoney(item.price)}</span>
+          </div>
+          <input id="qty_${item.id}" type="number" min="0" value="0" placeholder="Soni" oninput="updateOrderTotal()" />
+        </div>
+      `).join("") || `<div class="item">Menyu yo‘q</div>`;
+
+      document.getElementById("customerMenuGrid").innerHTML = menu.map(item => `
+        <div class="menu-card">
+          <div class="menu-photo">${item.emoji}</div>
+          <div class="menu-body">
+            <div class="topline">
+              <div>
+                <b>${item.name}</b>
+                <div class="small">${item.category}</div>
+              </div>
+              <span class="badge b-yellow">Top</span>
+            </div>
+            <div class="small" style="margin:8px 0 10px;">${item.desc || ""}</div>
+            <div class="price">${formatMoney(item.price)}</div>
+          </div>
+        </div>
+      `).join("") || `<div class="item">Menyu mavjud emas</div>`;
+    }
+
+    function updateOrderTotal() {
+      const menu = getData(KEYS.menu, []);
+      let total = 0;
+      menu.forEach(item => {
+        const el = document.getElementById("qty_" + item.id);
+        const qty = Number(el ? el.value : 0);
+        total += qty * Number(item.price);
+      });
+      document.getElementById("orderTotalBox").textContent = "Jami: " + formatMoney(total);
+    }
+
+    function renderStaff() {
+      const staff = getData(KEYS.staff, []);
+      document.getElementById("adminStaffList").innerHTML = staff.map(item => `
+        <div class="item">
+          <div class="topline">
+            <div>
+              <b>${item.name}</b>
+              <div class="small">${item.role}</div>
+            </div>
+            <span class="badge b-blue">${item.phone}</span>
+          </div>
+          <button class="btn btn-red" onclick="deleteStaff('${item.id}')">O‘chirish</button>
+        </div>
+      `).join("") || `<div class="item">Xodimlar yo‘q</div>`;
+    }
+
+    function renderOrders() {
+      const orders = getData(KEYS.orders, []);
+
+      document.getElementById("adminOrdersList").innerHTML = orders.map(order => `
+        <div class="item">
+          <div class="topline">
+            <div>
+              <b>${order.table} • ${order.type}</b>
+              <div class="small">${order.createdAt}</div>
+            </div>
+            <span class="badge ${badgeByOrderStatus(order.status)}">${order.status}</span>
+          </div>
+          <div class="small" style="margin:8px 0;">
+            Ofitsiant: ${order.waiterName || "-"}<br>
+            Mijoz: ${order.customerName || "-"} • ${order.customerPhone || "-"}<br>
+            Manzil: ${order.customerAddress || "-"}
+          </div>
+          <div class="small" style="margin:8px 0;">
+            ${order.items.map(i => `${i.name} x ${i.qty} = ${formatMoney(i.sum)}`).join("<br>")}
+          </div>
+          <b>Jami: ${formatMoney(order.total)}</b>
+        </div>
+      `).join("") || `<div class="item">Buyurtma yo‘q</div>`;
+
+      document.getElementById("waiterOrdersList").innerHTML = orders.filter(x => x.status !== "Yakunlandi").map(order => `
+        <div class="item">
+          <div class="topline">
+            <div>
+              <b>${order.table}</b>
+              <div class="small">${order.customerName || "-"} • ${order.type}</div>
+            </div>
+            <span class="badge ${badgeByOrderStatus(order.status)}">${order.status}</span>
+          </div>
+          <div class="small" style="margin:8px 0;">
+            ${order.items.map(i => `${i.name} x ${i.qty}`).join(", ")}
+          </div>
+          <div>
+            <button class="btn btn-yellow" onclick="setOrderStatus('${order.id}','Tayyorlanmoqda')">Tayyorlanmoqda</button>
+            <button class="btn btn-green" onclick="setOrderStatus('${order.id}','Tayyor')">Tayyor</button>
+            <button class="btn btn-dark" onclick="setOrderStatus('${order.id}','Yakunlandi')">Yakunlandi</button>
+          </div>
+        </div>
+      `).join("") || `<div class="item">Faol buyurtma yo‘q</div>`;
+
+      document.getElementById("kitchenOrdersList").innerHTML = orders.filter(x => x.status !== "Yakunlandi").map(order => `
+        <div class="item">
+          <div class="topline">
+            <div>
+              <b>${order.table}</b>
+              <div class="small">${order.createdAt}</div>
+            </div>
+            <span class="badge ${badgeByOrderStatus(order.status)}">${order.status}</span>
+          </div>
+          <div class="small" style="margin:8px 0;">
+            ${order.items.map(i => `${i.name} x ${i.qty}`).join("<br>")}
+          </div>
+          <button class="btn btn-yellow" onclick="setOrderStatus('${order.id}','Tayyorlanmoqda')">Boshlash</button>
+          <button class="btn btn-green" onclick="setOrderStatus('${order.id}','Tayyor')">Tayyor bo‘ldi</button>
+        </div>
+      `).join("") || `<div class="item">Oshxonada buyurtma yo‘q</div>`;
+
+      document.getElementById("courierOrdersList").innerHTML = orders
+        .filter(x => x.type === "Delivery" && x.status !== "Yakunlandi")
+        .map(order => `
+          <div class="item">
+            <div class="topline">
+              <div>
+                <b>${order.customerName || "Mijoz"}</b>
+                <div class="small">${order.customerPhone || "-"}</div>
+              </div>
+              <span class="badge b-purple">${order.courierStatus || "Kutilmoqda"}</span>
+            </div>
+            <div class="small" style="margin:8px 0;">
+              Manzil: ${order.customerAddress || "-"}<br>
+              Buyurtma: ${order.items.map(i => `${i.name} x ${i.qty}`).join(", ")}
+            </div>
+            <button class="btn btn-yellow" onclick="setCourierStatus('${order.id}','Yo‘lda')">Yo‘lda</button>
+            <button class="btn btn-green" onclick="setCourierStatus('${order.id}','Yetkazildi')">Yetkazildi</button>
+          </div>
+      `).join("") || `<div class="item">Delivery buyurtma yo‘q</div>`;
+    }
+
+    function renderReservations() {
+      const arr = getData(KEYS.reservations, []);
+
+      const html = arr.map(item => `
+        <div class="item">
+          <div class="topline">
+            <div>
+              <b>${item.name}</b>
+              <div class="small">${item.phone}</div>
+            </div>
+            <span class="badge ${item.status === "Tasdiqlandi" ? "b-green" : "b-yellow"}">${item.status}</span>
+          </div>
+          <div class="small" style="margin:8px 0;">
+            Sana: ${item.date} ${item.time}<br>
+            Odam soni: ${item.people}<br>
+            Izoh: ${item.note || "-"}<br>
+            Yaratilgan: ${item.createdAt}
+          </div>
+          <button class="btn btn-green" onclick="confirmReservation('${item.id}')">Tasdiqlash</button>
+          <button class="btn btn-red" onclick="deleteReservation('${item.id}')">O‘chirish</button>
+        </div>
+      `).join("") || `<div class="item">Bronlar yo‘q</div>`;
+
+      document.getElementById("adminReservationList").innerHTML = html;
+      document.getElementById("customerReservationsList").innerHTML = html;
+    }
+
+    function renderSchedules() {
+      const arr = getData(KEYS.schedules, []);
+
+      const html = arr.map(item => `
+        <div class="item">
+          <div class="topline">
+            <div>
+              <b>${item.staff}</b>
+              <div class="small">${item.role}</div>
+            </div>
+            <span class="badge ${badgeByScheduleStatus(item.status)}">${item.status}</span>
+          </div>
+          <div class="small" style="margin-top:8px;">
+            Sana: ${item.date}<br>
+            Vaqt: ${item.start || "--:--"} - ${item.end || "--:--"}<br>
+            Izoh: ${item.note || "-"}
+          </div>
+          <button class="btn btn-red" onclick="deleteSchedule('${item.id}')">O‘chirish</button>
+        </div>
+      `).join("") || `<div class="item">Smena yo‘q</div>`;
+
+      document.getElementById("scheduleList").innerHTML = html;
+      document.getElementById("publicScheduleList").innerHTML = html;
+    }
+
+    function renderCourierProfile() {
+      const obj = getData(KEYS.courier, { name: "", phone: "", location: "" });
+      setInputValue("courierName", obj.name || "");
+      setInputValue("courierPhone", obj.phone || "");
+      setInputValue("courierLocation", obj.location || "");
+      const info = document.getElementById("courierInfo");
+      info.innerHTML = obj.name
+        ? `Saqlangan: <b>${obj.name}</b> • ${obj.phone || "-"} • ${obj.location || "-"}`
+        : "Dastafchi profili hali kiritilmagan";
+    }
+
+    function renderAll() {
+      renderStats();
+      renderTables();
+      renderMenu();
+      renderStaff();
+      renderOrders();
+      renderReservations();
+      renderSchedules();
+      renderCourierProfile();
+      renderCodes();
+      updateOrderTotal();
+    }
+
+    document.getElementById("accessCode").addEventListener("keydown", function(e){
+      if (e.key === "Enter") loginWithCode();
+    });
+
+    initData();
+    renderAll();
+
+    const savedRole = localStorage.getItem(KEYS.session);
+    if (savedRole) {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("appScreen").classList.remove("hidden");
+      openRole(savedRole);
+    }
+  </script>
+</body>
+</html>
