@@ -1,5 +1,5 @@
-import { API_URL } from './config.js?v=261224155941';
-import { t, write } from './til.js?v=261224155941';
+import { API_URL } from './config.js?v=261224163940';
+import { t, write } from './til.js?v=261224163940';
 
 export const $ = id => document.getElementById(id);
 
@@ -28,12 +28,15 @@ const token = {
 
 // parol faqat mas'ul so'rovlarida yuboriladi.
 export async function api(amal, body = {}, parol) {
-  if (DEMO) return (await import('./demo.js?v=261224155941')).demo(amal, body);
+  if (DEMO) return (await import('./demo.js?v=261224163940')).demo(amal, body);
   if (amal === 'men' && !token.get()) throw { status: 401 };
   let answer;
   try {
     // Content-Type berilmaydi: Apps Script brauzerning oldindan yuboradigan OPTIONS so'roviga javob bermaydi.
-    const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ amal, body, parol, kalit: token.get() }) });
+    const readOnly = amal === 'men' || amal === 'sozlama';
+    const options = { method: 'POST', body: JSON.stringify({ amal, body, parol, kalit: token.get() }) };
+    if(readOnly && typeof AbortSignal.timeout === 'function') options.signal = AbortSignal.timeout(8000);
+    const res = await fetch(API_URL, options);
     answer = await res.json();
   } catch {
     throw { status: 0, xato: "Serverga ulanib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring." };
@@ -92,7 +95,7 @@ async function refresh() {
 if (VERSION) {
   refresh();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-  setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+  setInterval(() => { if (!document.hidden) refresh(); }, 300000);
 }
 
 // Rasm va shriftlar telefonda saqlanadi, keyingi safar sayt tezroq ochiladi.
@@ -101,17 +104,3 @@ if (navigator.serviceWorker) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
-// Aniqligi yuqori ekranlarda logotipning katta nusxasi qo'yiladi. U kirish tugagach yuklanadi, sahifa ochilishini sekinlatmaydi.
-const logos = new IntersectionObserver(async entries => {
-  for (const { target, isIntersecting } of entries) {
-    if (!isIntersecting) continue;
-    logos.unobserve(target);
-    if (target.offsetWidth * devicePixelRatio * 1.07 <= target.naturalWidth && target.complete) continue;
-    await introDone;
-    await new Promise(resolve => setTimeout(resolve, 1200));
-    const big = new Image();
-    big.src = target.dataset.katta;
-    big.decode().then(() => { target.src = big.src; }, () => {}); // yuklanmasa, avvalgisi qoladi
-  }
-});
-for (const image of document.querySelectorAll('img[data-katta]')) logos.observe(image);

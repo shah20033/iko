@@ -1,7 +1,7 @@
 // Jonli rasm: moshina keladi, xodim hamma qavatdan xaltalarni yig'ib tushadi, moshinaga soladi, moshina ketadi. Keyin yana qaytadan.
 // Butun uy doim ko'rinib turadi, rasm yaqinlashmaydi.
-import { $ } from './common.js?v=261224155941';
-import { write } from './til.js?v=261224155941';
+import { $ } from './common.js?v=261224163940';
+import { write } from './til.js?v=261224163940';
 
 const canvas = $('sahna');
 const ctx = canvas.getContext('2d');
@@ -403,8 +403,9 @@ async function visit(first, visitNumber) {
 }
 
 async function loop(first) {
-  tasks = [];
+  const pending=tasks; tasks = [];
   const id = ++run;
+  for(const task of pending) task.reject(STOP);
   night = 0;
   truck.x = -260;
   try {
@@ -458,8 +459,9 @@ let wanted = 0; // rasm yuklanguncha bosilgan qavat
 function frame(now) {
   if (!visible) { last = 0; return; }
   requestAnimationFrame(frame);
+  if(document.hidden){last=0; return;}
   if (document.getElementById('intro')) return;
-  if (last && now - last < 30) return; // 30 kadr yetarli, quvvat tejaladi
+  if (last && now - last < 40) return; // 30 kadr yetarli, quvvat tejaladi
   const dt = last ? Math.min(0.06, (now - last) / 1000) : 0;
   last = now;
   update(dt);
@@ -467,7 +469,7 @@ function frame(now) {
 }
 
 function resize() {
-  const ratio = Math.min(devicePixelRatio || 1, 3);
+  const ratio = Math.min(devicePixelRatio || 1, 1.5);
   const w = Math.round(canvas.clientWidth * ratio), h = Math.round(canvas.clientHeight * ratio);
   if (!w || (canvas.width === w && canvas.height === h)) return;
   canvas.width = w;
@@ -477,7 +479,7 @@ function resize() {
 
 async function start() {
   started = true;
-  await document.fonts.ready;
+  await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,500))]);
   images = await Promise.all([load(canvas.dataset.uy), load(canvas.dataset.moshina)]);
   resize();
   paintArt();

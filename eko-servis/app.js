@@ -1,6 +1,6 @@
-import { $, DEMO, api, bindForm, el, formatPhone, introDone } from './common.js?v=261224155941';
-import { NARX } from './config.js?v=261224155941';
-import { dayMonth, dayName, t, uzbek, weekday, write } from './til.js?v=261224155941';
+import { $, DEMO, api, bindForm, el, formatPhone, introDone } from './common.js?v=261224163940';
+import { NARX } from './config.js?v=261224163940';
+import { dayMonth, dayName, t, uzbek, weekday, write } from './til.js?v=261224163940';
 
 const VIEWS = ['bosh', 'royxat', 'tanishuv'];
 const SECTIONS = [
