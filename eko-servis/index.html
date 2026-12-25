@@ -23,11 +23,22 @@
 <link rel="icon" href="favicon.png?v=261224163940">
 <link rel="stylesheet" href="style.css?v=261224163940">
 <script type="module" src="app.js?v=261224163940"></script>
-<script type="module" src="sahna.js?v=261224163940"></script>
-<script type="module" src="qor.js?v=261224163940"></script>
+<script type="module">
+function recoverIntro() {
+  const intro = document.getElementById('intro');
+  if (!intro) return;
+  intro.remove();
+  document.getElementById('logo').style.visibility = '';
+  document.dispatchEvent(new Event('kirish-tugadi'));
+  import('./sahna.js?v=261224163940').catch(console.error);
+}
+setTimeout(recoverIntro, 7000);
+import('./intro.js?v=4e757df7').catch(recoverIntro);
+</script>
 <script type="module" src="narx.js?v=261224163940"></script>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><i></i><canvas></canvas></div>
 
 <canvas id="qor" aria-hidden="true"></canvas>
 <p class="demo" id="sinov" hidden>Sinov rejimi: ma'lumot faqat shu telefonda saqlanadi. Haqiqiy raqamingizni yozmang.</p>
