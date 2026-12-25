@@ -4,8 +4,7 @@ const box = document.getElementById('intro');
 const target = document.getElementById('logo');
 const GRID = 115; // 115 x 115 dan bo'sh burchaklar chiqarilsa, 10 000 ga yaqin bo'lak qoladi
 const BUILD = 1100, SPIN = 1250, FIELDS = 6;
-const SHARP = 900000, LIGHT = 380000; // yig'ilish paytidagi piksellar: tez qurilmada va sekin qurilmada
-const BUDGET = 5; // bitta kadrni hisoblashga ketadigan vaqt (ms) shundan oshsa, qurilma sekin hisoblanadi
+const SHARP = 640000, LIGHT = 340000; // yig'ilish paytidagi piksellar: tez qurilmada va sekin qurilmada
 
 function finish() {
   if (!box.isConnected) return;
@@ -19,19 +18,15 @@ function finish() {
 async function decorate() {
   const rest = () => new Promise(resolve => setTimeout(resolve, 120));
   await rest();
-  for (const load of [
-    () => import('./qor.js?v=261224155941'),
-    () => import('./sahna.js?v=261224155941'),
-    () => import('./yozuvqor.js?v=261224155941'),
-    () => import('./qorforma.js?v=261224155941'),
-  ]) {
-    await load().catch(() => {}); // bittasi yuklanmasa ham qolganlari ishlaydi
+  import('./sahna.js?v=261224163940').catch(console.error);
+  if (document.documentElement.classList.contains('qish')) {
     await rest();
+    import('./qor.js?v=261224163940').catch(console.error);
   }
 }
 
 // Mas'ul sahifasidan qaytganda takrorlanmaydi.
-const inside = document.referrer.startsWith(new URL('.', location.href).href);
+const inside = document.referrer.startsWith(new URL('masul.html', location.href).href);
 if (inside || matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
 else play().catch(finish);
 
@@ -53,6 +48,7 @@ async function play() {
   // Shriftlar kelib, sahifa joylashib bo'lgach boshlanadi, yo'lda to'xtab qolmaydi.
   await Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 700))]);
 
+  if (stopped) return;
   const W = innerWidth, H = innerHeight;
   const canvas = box.querySelector('canvas');
   const ctx = canvas.getContext('2d', { alpha: false }); // fon ham shu yerda: ekranni yig'ish arzonroq
@@ -113,21 +109,9 @@ async function play() {
     }
     ctx.putImageData(screen, 0, 0);
   }
-  // Qurilmaning kuchi oldindan o'lchanadi: bitta kadr necha millisekundda chizilishi.
-  function cost() {
-    for (let i = 0; i < 3; i++) draw(0.4 + i * 0.1);
-    const start = performance.now();
-    draw(0.5);
-    draw(0.7);
-    return (performance.now() - start) / 2;
-  }
-
-  prepare(SHARP, 1);
-  if (cost() > BUDGET) {
-    await nextFrame();
-    prepare(LIGHT, 1);
-    if (cost() > BUDGET * 2) prepare(LIGHT, 2); // juda kuchsiz qurilmada bo'laklar ikki barobar kam
-  }
+  // Bir marta tayyorlaymiz. Mobil ekranda ham barcha bo'laklar qoladi.
+  const mobile = matchMedia('(pointer: coarse)').matches || W < 800;
+  prepare(mobile ? LIGHT : SHARP, 1);
 
   // Tayyor logotip tuval ostida oldindan turadi, almashish sezilmaydi.
   const size = S / ratio;
